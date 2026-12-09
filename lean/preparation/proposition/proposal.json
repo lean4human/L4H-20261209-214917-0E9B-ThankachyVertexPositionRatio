@@ -1,0 +1,116 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite, nonempty, connected, undirected simple graph.",
+      "id": "connected-graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex $x\\in V(G)$, a subset $S\\subseteq V(G)$ is an $x$-position set if, for every $y\\in S$, every shortest path from $x$ to $y$ meets $S$ only at $y$.",
+      "id": "position-set",
+      "lean_fragment": "def VertexPositionRatio.OnGeodesic {V : Type} (G : SimpleGraph V) (x y z : V) : Prop :=\n  ∃ p : G.Walk x y, p.length = G.dist x y ∧ z ∈ p.support\n\ndef VertexPositionRatio.IsXPositionSet {V : Type} (G : SimpleGraph V) (x : V) (S : Finset V) : Prop :=\n  ∀ y ∈ S, ∀ z ∈ S, z ≠ y → ¬ VertexPositionRatio.OnGeodesic G x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_x(G)$ be the maximum cardinality of an $x$-position set.",
+      "id": "local-maximum",
+      "lean_fragment": "noncomputable def VertexPositionRatio.posNum {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (x : V) : ℕ := by\n  classical\n  exact ((Finset.univ : Finset (Finset V)).filter (VertexPositionRatio.IsXPositionSet G x)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{vp}(G)=\\max_{x\\in V(G)}p_x(G)$",
+      "id": "upper-maximum",
+      "lean_fragment": "noncomputable def VertexPositionRatio.vp {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ := Finset.univ.sup (VertexPositionRatio.posNum G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{vp}^{-}(G)=\\min_{x\\in V(G)}p_x(G)$",
+      "id": "lower-minimum",
+      "lean_fragment": "noncomputable def VertexPositionRatio.vpMinus {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]\n    (G : SimpleGraph V) : ℕ :=\n  Finset.univ.inf' Finset.univ_nonempty (VertexPositionRatio.posNum G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The singleton $\\{x\\}$ is an $x$-position set, so $\\mathrm{vp}^{-}(G)\\ge 1$.",
+      "id": "singleton-positivity",
+      "lean_fragment": "∀ y ∈ S, ∀ z ∈ S, z ≠ y → ¬ VertexPositionRatio.OnGeodesic G x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the ratio $\\mathrm{vp}(G)/\\mathrm{vp}^{-}(G)$ bounded above by a single constant over all finite, nonempty, connected simple graphs $G$?\n\nEquivalently, does there exist $C\\in\\mathbb{R}$ such that for every such $G$, $\\mathrm{vp}(G)\\le C\\,\\mathrm{vp}^{-}(G)$?",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∃ C : ℝ, ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → (VertexPositionRatio.vp G : ℝ) ≤ C * (VertexPositionRatio.vpMinus G : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc8af57aaaaae694de8ed9b5752aed343203e9e6",
+  "reading": {
+    "en": {
+      "contribution": "The target registers the positive boundedness assertion of Problem 2.4 as one real constant for every eligible graph. Singleton position sets make the cross-multiplied real inequality equivalent to the ratio bound.",
+      "credit": "Maya G. S. Thankachy, Elias John Thomas, Ullas Chandran S. V., James Tuite, Gabriele Di Stefano and Grahame Erskine posed Problem 2.4 in arXiv:2209.00359v2. The later fixed TrureTuring result supplies the refutation.",
+      "motivation": "The size of a largest position set can depend on its base vertex. A uniform ratio bound would control that variation across all finite nonempty connected simple graphs.",
+      "statement": "Is the ratio $\\mathrm{vp}(G)/\\mathrm{vp}^{-}(G)$ bounded above by a single constant over all finite, nonempty, connected simple graphs $G$?\n\nEquivalently, does there exist $C\\in\\mathbb{R}$ such that for every such $G$, $\\mathrm{vp}(G)\\le C\\,\\mathrm{vp}^{-}(G)$?",
+      "title": "Boundedness of the vertex position ratio in connected graphs (Thankachy et al., Problem 2.4)"
+    },
+    "zh": {
+      "contribution": "冻结目标登记问题 2.4 的有界性命题，先取一个实常数，再要求所有合格图满足不等式。单点位置集保证分母为正，因此可用乘法形式等价表示比值上界。",
+      "credit": "Maya G. S. Thankachy、Elias John Thomas、Ullas Chandran S. V.、James Tuite、Gabriele Di Stefano 与 Grahame Erskine 在 arXiv:2209.00359v2 中提出问题 2.4。后续否证归于固定版本的 TrureTuring 声明。",
+      "motivation": "最大位置集的基数随基准顶点而变。统一的比值上界将控制这种变化在所有有限非空连通简单图中的幅度。",
+      "statement": "对所有有限、非空的连通简单图 $G$，比值 $\\mathrm{vp}(G)/\\mathrm{vp}^{-}(G)$ 是否有一个统一上界？\n\n等价地，是否存在 $C\\in\\mathbb{R}$，使每个这样的 $G$ 都满足 $\\mathrm{vp}(G)\\le C\\,\\mathrm{vp}^{-}(G)$？",
+      "title": "连通图顶点位置数之比的有界性（Thankachy 等，问题 2.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-214917-0E9B-ThankachyVertexPositionRatio",
+  "review_scope": {
+    "boundary_cases": "The empty vertex type has no minimum over base vertices and is excluded. The connected one-vertex graph is included, with both extrema equal to one. The empty position set qualifies, and the singleton of the base vertex gives the positive lower bound.",
+    "correspondence": {
+      "conclusion": "A single real C satisfies vp(G) ≤ C · vpMinus(G) for every graph in scope. The singleton {x} ensures vpMinus(G) ≥ 1, so multiplying or dividing by the denominator preserves the upper-bound direction.",
+      "correspondence": "Minimum-length walk support represents geodesic membership. Universal exclusion of a second set vertex implements Definition 2.1. Filtered finite-set sup and vertex sup and infimum recover the three extrema.",
+      "definitions": "Pages 1–2 fix finite undirected simple graphs and shortest paths. Definition 2.1 on pages 3–4 defines the position sets, their maximum cardinality at a base vertex, and the maximum and minimum over base vertices.",
+      "hypotheses": "The target ranges over finite nonempty vertex types with simple graphs and a connectedness premise. Decidable equality and decidable adjacency supply Lean instances for that finite domain.",
+      "reviewer": "site-review-qAF6QyzGhdBf3V501cqb0nXjqSfIPD5mDLd_6v_M67Y",
+      "scope": "The question concerns all connected graphs under the paper’s finite simple convention. Lemma 2.3 provides a specific family with ratio approaching six. The paper poses one boundedness question and the later TrureTuring proof covers its negation.",
+      "source_statement": "In arXiv:2209.00359v2, Section 2, printed and PDF page 5, Problem 2.4 asks whether the upper-to-minimum vertex position ratio is bounded for connected graphs."
+    },
+    "dependencies": "Target.lean imports Mathlib graph metrics and the real-order infrastructure. Definition 2.1 and the singleton paragraph justify the correspondence. The later TrureTuring module is used by the separate Solution.lean.",
+    "domains": "For each finite nonempty vertex type, SimpleGraph supplies symmetric irreflexive adjacency. Finset enumerates all finite vertex subsets, and the three sizes naturally lie in ℕ before their real casts.",
+    "nonvacuity": "The one-vertex graph meets the target hypotheses. For every vertex of every graph in scope, the singleton base set passes the test, so the maxima and minimum used in the ratio are realized and the denominator is positive.",
+    "preparer": "site-publication-cc8af57aaaaae694de8ed9b5752aed343203e9e6",
+    "reviewer": "site-review-qAF6QyzGhdBf3V501cqb0nXjqSfIPD5mDLd_6v_M67Y",
+    "source_sha256": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886",
+    "target_digest": "2762803f5c49d760b057646a9275b7d781597213a7be915a2c198235aa997408"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maya G. S. Thankachy",
+      "Elias John Thomas",
+      "Ullas Chandran S. V.",
+      "James Tuite",
+      "Gabriele Di Stefano",
+      "Grahame Erskine"
+    ],
+    "locator": "§2, Problem 2.4, printed and PDF p. 5, immediately after Lemma 2.3.",
+    "path": "README.md",
+    "prior_credit": "Thankachy and coauthors posed Problem 2.4. Their Lemma 2.3 gives ratios tending to six. The later TrureTuring formalization supplies a refutation of a uniform bound via the cited declaration.",
+    "revision": "cc8af57aaaaae694de8ed9b5752aed343203e9e6",
+    "sha256": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886"
+  },
+  "source_digest": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886",
+  "sources": {
+    "README.md": {
+      "sha256": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Algebra.Order.Archimedean.Real.Basic\n\nopen SimpleGraph\n\ndef VertexPositionRatio.OnGeodesic {V : Type} (G : SimpleGraph V) (x y z : V) : Prop :=\n  ∃ p : G.Walk x y, p.length = G.dist x y ∧ z ∈ p.support\n\ndef VertexPositionRatio.IsXPositionSet {V : Type} (G : SimpleGraph V) (x : V) (S : Finset V) : Prop :=\n  ∀ y ∈ S, ∀ z ∈ S, z ≠ y → ¬ VertexPositionRatio.OnGeodesic G x y z\n\nnoncomputable def VertexPositionRatio.posNum {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (x : V) : ℕ := by\n  classical\n  exact ((Finset.univ : Finset (Finset V)).filter (VertexPositionRatio.IsXPositionSet G x)).sup Finset.card\n\nnoncomputable def VertexPositionRatio.vp {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ := Finset.univ.sup (VertexPositionRatio.posNum G)\n\nnoncomputable def VertexPositionRatio.vpMinus {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]\n    (G : SimpleGraph V) : ℕ :=\n  Finset.univ.inf' Finset.univ_nonempty (VertexPositionRatio.posNum G)\n\ndef wishpool_target_prop : Prop := ∃ C : ℝ, ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → (VertexPositionRatio.vp G : ℝ) ≤ C * (VertexPositionRatio.vpMinus G : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "2762803f5c49d760b057646a9275b7d781597213a7be915a2c198235aa997408"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex graph is included. The vertex-empty case has no paper minimum, and disconnected graphs are outside Problem 2.4.",
+      "clause": "connected-graph-domain",
+      "conclusion": "The implication asserts the inequality for every eligible connected graph on every finite nonempty vertex type.",
+      "definitions": "SimpleGraph has symmetric irreflexive adjacency, matching an undirected simple graph, and Fintype expresses a finite vertex set.",
+      "dependencies": "Mathlib SimpleGraph and Connected provide precisely the graph structure and reachability used by this clause.",
+      "hypotheses": "Nonempty supplies a vertex for the minimum. Connected restricts the graph as in Problem 2.4. Decidable relations and equality can be supplied classically.",
+      "nonvacuity": "A one-vertex graph with no edges is connected and provides an instance of the universally quantified domain.",
+      "quantifiers": "The graph and its vertex type are universally quantified inside the single existential real bound.",
+      "scope_and_credit": "The ambient graph convention comes from Section 1, page 1, and the connected domain comes from Problem 2.4, page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The y = x geodesic has length zero. The singleton {x} qualifies, and in a connected graph adding a distinct y makes x a forbidden vertex on an x–y geodesic.",
+      "clause": "position-set",
+      "conclusion": "For every y in S, the endpoints of the walk include y and the predicate excludes each other z in S from all shortest walks from x to y.",
+      "definitions": "OnGeodesic tests length equal to graph distance and membership in walk support. In a connected simple graph a distance-realizing walk is a shortest path.",
+      "dependencies": "Mathlib walk support and distance express the paper’s Section 1 geodesics directly. The position-set condition uses the resulting membership predicate.",
+      "hypotheses": "S is a subset of the vertex type represented by a Finset. The target supplies connectedness so the metric has a finite geodesic between its vertices.",
+      "nonvacuity": "The singleton of the base vertex satisfies the pairwise test because its only possible y and z are equal.",
+      "quantifiers": "For each fixed x and S, both y and z range over S. Excluding existence of a minimum-length walk through z enforces the rule for every geodesic.",
+      "scope_and_credit": "Definition 2.1 on page 3 uses all x–y geodesics. The definition supports the paper’s later extrema over connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset passes the universal predicate. The base singleton also passes, including when the whole graph has one vertex.",
+      "clause": "local-maximum",
+      "conclusion": "The resulting natural number is p_x(G), the size of a largest valid set for that particular base vertex.",
+      "definitions": "posNum uses the supremum of Finset.card over the filter of subsets satisfying IsXPositionSet, which is their attained maximum cardinality.",
+      "dependencies": "The filter uses the previously defined IsXPositionSet. Finset.card and natural sup supply cardinality and its finite maximum.",
+      "hypotheses": "Fintype and DecidableEq allow enumeration of finite vertex subsets. The classical predicate decision implements the filter.",
+      "nonvacuity": "The base singleton in the enumerated filter witnesses a cardinality of one and ensures that the finite maximum is taken over an inhabited family.",
+      "quantifiers": "For every fixed G and x, the filtered enumeration ranges over every possible finite subset of V.",
+      "scope_and_credit": "Definition 2.1, page 3, gives the local maximum over valid position sets. The Lean clause implements that definition uniformly in x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the one-vertex graph the sole local value is one, so the vertex maximum is also one.",
+      "clause": "upper-maximum",
+      "conclusion": "The real cast of this maximum appears on the left of the cross-multiplied upper-bound inequality.",
+      "definitions": "The natural-valued Finset.univ.sup of posNum is the paper’s upper vertex position number vp(G).",
+      "dependencies": "The upper number uses only posNum and the finite vertex enumeration for which the graph type has a Fintype instance.",
+      "hypotheses": "The vertex enumeration is finite and the target’s Nonempty instance guarantees that its supremum is a maximum of realized values.",
+      "nonvacuity": "Every eligible graph has a vertex, and the local singleton construction makes each local value at least one.",
+      "quantifiers": "The vertex supremum visits every base vertex for each fixed G and takes the largest local value.",
+      "scope_and_credit": "The upper vertex position number is the maximum stated at the end of page 3 in Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A minimum over an empty vertex set is excluded by the typeclass premise. The one-vertex graph has minimum equal to one.",
+      "clause": "lower-minimum",
+      "conclusion": "The real cast of this minimum multiplies C in the target, corresponding to the denominator of the source ratio.",
+      "definitions": "Finset.univ.inf′ takes the smallest local posNum, yielding the paper’s minimum vertex position number vp⁻(G).",
+      "dependencies": "The minimum is taken over the same posNum function as the maximum, using the finite nonempty vertex type.",
+      "hypotheses": "The Nonempty instance provides Finset.univ_nonempty for the minimum. All local values are natural numbers.",
+      "nonvacuity": "For every vertex the base singleton is admissible, giving a lower bound of one at each point and hence for the minimum.",
+      "quantifiers": "The finite infimum ranges over all base vertices of each fixed G, with the minimum attained at at least one vertex.",
+      "scope_and_credit": "The continuation of Definition 2.1 at the top of page 4 explicitly identifies vp⁻(G) as the minimum over vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton also supplies the entire position set for a one-vertex connected graph and gives denominator one there.",
+      "clause": "singleton-positivity",
+      "conclusion": "The denominator is positive in ℕ and in ℝ. This justifies using the product inequality for the boundedness of the quotient.",
+      "definitions": "The anchored position predicate accepts the base singleton. The local cardinality supremum and the vertex minimum then give vpMinus(G) ≥ 1.",
+      "dependencies": "The implication in IsXPositionSet, followed by the cardinality sup in posNum and the vertex infimum in vpMinus, yields positivity.",
+      "hypotheses": "The vertex type is nonempty when taking its minimum. For each x the Finset singleton is available under decidable equality.",
+      "nonvacuity": "The explicit singleton provides a valid set of positive cardinality independently of graph order and edge structure.",
+      "quantifiers": "For each base vertex x, choose S = {x}. Every candidate pair y and z in this set is equal, so the exclusion premise is false.",
+      "scope_and_credit": "The paragraph below Table 1 on page 4 credits the singleton convention to the paper’s own definition. It applies directly to Problem 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex example yields ratio one. The choice of a real bound leaves the source question intact, since any real upper bound can also be increased to an integer one.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "Multiplying the ratio bound by its positive denominator gives exactly vp(G) ≤ C · vpMinus(G). The inequality expresses the positive boundedness assertion.",
+      "definitions": "The quotient uses the upper maximum as numerator and the positive minimum as denominator. The two natural invariants are cast to ℝ in Lean.",
+      "dependencies": "The equivalence uses only the positive minimum derived from Definition 2.1 and arithmetic in ℝ. The target directly uses its two local graph invariants.",
+      "hypotheses": "Finiteness, nonemptiness, simplicity and connectedness are enforced by the graph binders and premise, consistent with Sections 1 and 2.",
+      "nonvacuity": "The one-vertex case meets all graph premises, and the base singleton ensures the quotient is defined on every graph under consideration.",
+      "quantifiers": "The existential real C precedes all vertex types, instances and graphs, so one constant is required to work for every connected graph.",
+      "scope_and_credit": "The authors pose Problem 2.4 on page 5. Lemma 2.3 provides ratios approaching six. The later TrureTuring declaration result proves the negation of the registered assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56e7e7b177f0c193f68823ebad010a09c7fee6d148dcc60f39cbf570eca01704",
+  "repository": "lean4human/L4H-20261209-214917-0E9B-ThankachyVertexPositionRatio",
+  "reviewer_operation": "site-review-qAF6QyzGhdBf3V501cqb0nXjqSfIPD5mDLd_6v_M67Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 2.4 on printed and PDF page 5 contains one question about one uniform upper bound for connected graphs. The Section 1 graph and metric conventions and all parts of Definition 2.1 on pages 3–4 are covered by the domain, geodesic predicate, local maximum, upper maximum and lower minimum. The singleton convention accounts for positivity and permits the stated real inequality. The complete positive proposition appears as wishpool_target_prop. Lemma 2.3 illustrates the gap, and the subsequent bounds, special classes, characterizations and algorithms in Sections 2–5 leave this question open in the cited version.",
+  "source_digest": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886",
+  "target_id": "proposition"
+}

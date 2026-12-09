@@ -24,6 +24,30 @@
           "value": "本题问，在连通图中更换基准顶点，位置集的最大基数能相差多少倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty vertex type has no minimum over base vertices and is excluded. The connected one-vertex graph is included, with both extrema equal to one. The empty position set qualifies, and the singleton of the base vertex gives the positive lower bound.",
+        "correspondence": {
+          "conclusion": "A single real C satisfies vp(G) ≤ C · vpMinus(G) for every graph in scope. The singleton {x} ensures vpMinus(G) ≥ 1, so multiplying or dividing by the denominator preserves the upper-bound direction.",
+          "correspondence": "Minimum-length walk support represents geodesic membership. Universal exclusion of a second set vertex implements Definition 2.1. Filtered finite-set sup and vertex sup and infimum recover the three extrema.",
+          "definitions": "Pages 1–2 fix finite undirected simple graphs and shortest paths. Definition 2.1 on pages 3–4 defines the position sets, their maximum cardinality at a base vertex, and the maximum and minimum over base vertices.",
+          "hypotheses": "The target ranges over finite nonempty vertex types with simple graphs and a connectedness premise. Decidable equality and decidable adjacency supply Lean instances for that finite domain.",
+          "reviewer": "site-review-qAF6QyzGhdBf3V501cqb0nXjqSfIPD5mDLd_6v_M67Y",
+          "scope": "The question concerns all connected graphs under the paper’s finite simple convention. Lemma 2.3 provides a specific family with ratio approaching six. The paper poses one boundedness question and the later TrureTuring proof covers its negation.",
+          "source_statement": "In arXiv:2209.00359v2, Section 2, printed and PDF page 5, Problem 2.4 asks whether the upper-to-minimum vertex position ratio is bounded for connected graphs."
+        },
+        "dependencies": "Target.lean imports Mathlib graph metrics and the real-order infrastructure. Definition 2.1 and the singleton paragraph justify the correspondence. The later TrureTuring module is used by the separate Solution.lean.",
+        "domains": "For each finite nonempty vertex type, SimpleGraph supplies symmetric irreflexive adjacency. Finset enumerates all finite vertex subsets, and the three sizes naturally lie in ℕ before their real casts.",
+        "evidence": {
+          "audit_sha256": "5952a0e32c2dadad2f8079436d67f096ad7b2682979016f27163745065f186f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56e7e7b177f0c193f68823ebad010a09c7fee6d148dcc60f39cbf570eca01704"
+        },
+        "nonvacuity": "The one-vertex graph meets the target hypotheses. For every vertex of every graph in scope, the singleton base set passes the test, so the maxima and minimum used in the ratio are realized and the denominator is positive.",
+        "preparer": "site-publication-cc8af57aaaaae694de8ed9b5752aed343203e9e6",
+        "reviewer": "site-review-qAF6QyzGhdBf3V501cqb0nXjqSfIPD5mDLd_6v_M67Y",
+        "source_sha256": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886",
+        "target_digest": "2762803f5c49d760b057646a9275b7d781597213a7be915a2c198235aa997408"
+      },
       "source": {
         "authors": [
           "Maya G. S. Thankachy",
@@ -39,7 +63,7 @@
         "revision": "cc8af57aaaaae694de8ed9b5752aed343203e9e6",
         "sha256": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2762803f5c49d760b057646a9275b7d781597213a7be915a2c198235aa997408"
     }
   }
