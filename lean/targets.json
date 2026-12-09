@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-214917-0E9B-ThankachyVertexPositionRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the ratio $\\mathrm{vp}(G)/\\mathrm{vp}^{-}(G)$ bounded above by a single constant over all finite, nonempty, connected simple graphs $G$?\n\nEquivalently, does there exist $C\\in\\mathbb{R}$ such that for every such $G$, $\\mathrm{vp}(G)\\le C\\,\\mathrm{vp}^{-}(G)$?",
+          "title": "Boundedness of the vertex position ratio in connected graphs (Thankachy et al., Problem 2.4)",
+          "value": "This asks how much the largest size of a position set can vary with the choice of the base vertex in a connected graph."
+        },
+        "zh": {
+          "statement": "对所有有限、非空的连通简单图 $G$，比值 $\\mathrm{vp}(G)/\\mathrm{vp}^{-}(G)$ 是否有一个统一上界？\n\n等价地，是否存在 $C\\in\\mathbb{R}$，使每个这样的 $G$ 都满足 $\\mathrm{vp}(G)\\le C\\,\\mathrm{vp}^{-}(G)$？",
+          "title": "连通图顶点位置数之比的有界性（Thankachy 等，问题 2.4）",
+          "value": "本题问，在连通图中更换基准顶点，位置集的最大基数能相差多少倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maya G. S. Thankachy",
+          "Elias John Thomas",
+          "Ullas Chandran S. V.",
+          "James Tuite",
+          "Gabriele Di Stefano",
+          "Grahame Erskine"
+        ],
+        "locator": "§2, Problem 2.4, printed and PDF p. 5, immediately after Lemma 2.3.",
+        "path": "README.md",
+        "prior_credit": "Thankachy and coauthors posed Problem 2.4. Their Lemma 2.3 gives ratios tending to six. The later TrureTuring formalization supplies a refutation of a uniform bound via the cited declaration.",
+        "revision": "cc8af57aaaaae694de8ed9b5752aed343203e9e6",
+        "sha256": "39e048219fe4c084ffac3a49149eafc4b3d0e4b37b5142d05e27c217efd0d886"
+      },
+      "state": "preparing",
+      "target_digest": "2762803f5c49d760b057646a9275b7d781597213a7be915a2c198235aa997408"
+    }
+  }
 }
